@@ -2,6 +2,7 @@
   "expo": {
     "name": "pigeon-manager-mobile",
     "slug": "pigeon-manager-mobile",
+    "scheme": "pigeonmanager",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -21,10 +22,22 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.dabakh.pigeonmanagermobile"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "@react-native-community/datetimepicker"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "810b19f3-0e1f-411e-b84c-538ac3077fb0"
+      }
     }
   }
 }
