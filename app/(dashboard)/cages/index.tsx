@@ -22,19 +22,19 @@ function CageCard({ cage }: { cage: any }) {
         }
       case 'seul': 
         return { 
-          color: '#F97316', 
+          color: '#EF4444', 
           bg: '#FFEDD5',
           icon: 'person' as const,
           label: 'Occupée',
-          barColor: '#F97316'
+          barColor: '#EF4444'
         }
       case 'couple': 
         return { 
-          color: '#3B82F6', 
+          color: '#F97316', 
           bg: '#DBEAFE',
           icon: 'heart' as const,
           label: 'En reproduction',
-          barColor: '#3B82F6'
+          barColor: '#F97316'
         }
       default: 
         return { 

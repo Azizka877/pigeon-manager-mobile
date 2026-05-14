@@ -30,6 +30,19 @@ function GenealogieTab({ pigeon }: { pigeon: any }) {
     <View style={styles.tabContent}>
       <Text style={styles.tabTitle}>Arbre Généalogique</Text>
       
+      {/* 🔗 BOUTON PEDIGREE COMPLET */}
+      <Pressable 
+        style={styles.pedigreeBtn}
+        onPress={() => router.push(`/pigeons/${pigeon.id}/pedigree`)}
+      >
+        <Ionicons name="leaf-outline" size={22} color="#0F766E" />
+        <View style={styles.pedigreeBtnText}>
+          <Text style={styles.pedigreeBtnTitle}>Voir le Pedigree complet</Text>
+          <Text style={styles.pedigreeBtnSub}>3 générations + descendants</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color="#0F766E" />
+      </Pressable>
+
       {/* Père */}
       {pigeon.pere ? (
         <View style={styles.parentCard}>
@@ -136,7 +149,7 @@ export default function PigeonDetailScreen() {
   if (isLoading) {
     return (
       <View style={styles.center}>
-        <Ionicons name="logo-twitter" size={48} color="#CBD5E1" />
+        <Ionicons name="cube-outline" size={48} color="#CBD5E1" />
         <Text style={styles.loadingText}>Chargement...</Text>
       </View>
     )
@@ -157,7 +170,7 @@ export default function PigeonDetailScreen() {
         {/* Header Image */}
         <View style={styles.imageContainer}>
           <View style={[styles.imagePlaceholder, { backgroundColor: '#E2E8F0' }]}>
-            <Ionicons name="logo-twitter" size={80} color="#94A3B8" />
+            <Ionicons name="cube-outline" size={80} color="#94A3B8" />
           </View>
           <View style={styles.matriculeOverlay}>
             <Text style={styles.matriculeText}>{pigeon.matricule}</Text>
@@ -316,6 +329,32 @@ const styles = StyleSheet.create({
 
   tabContent: { padding: 20 },
   tabTitle: { fontSize: 18, fontWeight: '700', color: '#1E293B', marginBottom: 16 },
+
+  // 🔗 NOUVEAU : Bouton Pedigree
+  pedigreeBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#F0FDFA',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#CCFBF1',
+  },
+  pedigreeBtnText: {
+    flex: 1,
+  },
+  pedigreeBtnTitle: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#0F766E',
+  },
+  pedigreeBtnSub: {
+    fontSize: 12,
+    color: '#64748B',
+    marginTop: 2,
+  },
 
   parentCard: {
     flexDirection: 'row',
